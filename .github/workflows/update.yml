@@ -4,6 +4,9 @@ on:
   schedule:
     - cron: "17 11 * * *"   # every day around 5:17 AM Austin time
   workflow_dispatch:
+  push:
+    branches: [last-minute]
+    paths: [scripts/**]
 
 permissions:
   contents: write
@@ -22,5 +25,5 @@ jobs:
         run: |
           git config user.name "vauclair-bot"
           git config user.email "flights@vauclair-aviation.com"
-          git add flights.json
-          git diff --cached --quiet && echo "No change" || (git commit -m "Daily empty legs update" && git push)
+          git add flights.json sample.json
+          git diff --cached --quiet && echo "No change" || (git commit -m "Daily last-minute flights update" && git push)

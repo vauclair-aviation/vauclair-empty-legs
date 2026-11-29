@@ -6,12 +6,22 @@ const API = "https://web.jet-bay.com/jetbay-web/emptyLeg/queryPage";
 const CITIES = new Set(["Austin", "Dallas", "Houston", "Fort Worth"]);
 const NORTH_AMERICA = "1";
 const MAX_PAGES = 250;
+const DAYS_AHEAD = 14;
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const MONTHS = { Jan: 1, Feb: 2, Mar: 3, Apr: 4, May: 5, Jun: 6, Jul: 7, Aug: 8, Sep: 9, Oct: 10, Nov: 11, Dec: 12 };
 
 function isoDate(d) {
   const m = /(\w{3}) (\d+), (\d{4})/.exec(d || "");
   return m ? `${m[3]}-${String(MONTHS[m[1]]).padStart(2, "0")}-${m[2].padStart(2, "0")}` : null;
+}
+
+// Price shown by JetBay for the whole aircraft, in USD. Field name checked on the first run (sample.json).
+const PRICE_KEYS = ["price", "minPrice", "salePrice", "showPrice", "totalPrice", "priceUsd", "usdPrice", "amount"];
+function priceOf(x) {
+  const num = (v) => { const n = Number(String(v ?? "").replace(/[^0-9.]/g, "")); return n > 0 ? n : null; };
+  for (const k of PRICE_KEYS) if (num(x[k])) return num(x[k]);
+  for (const [k, v] of Object.entries(x)) if (/price/i.test(k) && num(v)) return num(v);
+  return null;
 }
 
 async function page(n) {
@@ -38,10 +48,14 @@ async function main() {
     await sleep(400);
     rows = rows.concat((await page(n)).data);
   }
+  const today = new Date().toLocaleDateString("en-CA", { timeZone: "America/Chicago" });
+  const limit = new Date(Date.parse(today + "T12:00:00Z") + DAYS_AHEAD * 864e5).toISOString().slice(0, 10);
   const seen = new Set();
   const flights = [];
+  const sample = [];
   for (const x of rows) {
     if (!CITIES.has(x.depCityName) && !CITIES.has(x.arrCityName)) continue;
+    if (sample.length < 3) sample.push(x);
     const f = {
       from: [x.depCityName, x.depIcao],
       to: [x.arrCityName, x.arrIcao],
@@ -49,8 +63,9 @@ async function main() {
       model: x.aircraftModel,
       seats: Number(x.seats) || null,
       img: x.aircraftImg || null,
+      price: priceOf(x),
     };
-    if (!f.date) continue;
+    if (!f.date || f.date < today || f.date > limit) continue;
     const key = [f.from[1], f.to[1], f.date, f.model].join("|");
     if (seen.has(key)) continue;
     seen.add(key);
@@ -59,8 +74,9 @@ async function main() {
   flights.sort((a, b) => a.date.localeCompare(b.date));
   console.log(`scanned=${rows.length} kept=${flights.length}`);
   if (flights.length < 5) throw new Error("Too few flights found, keeping the previous file");
-  const updated = new Date().toLocaleDateString("en-CA", { timeZone: "America/Chicago" });
-  writeFileSync("flights.json", JSON.stringify({ updated, source: "jetbay", flights }));
+  console.log(`with price=${flights.filter((f) => f.price).length}`);
+  writeFileSync("flights.json", JSON.stringify({ updated: today, source: "jetbay", flights }));
+  writeFileSync("sample.json", JSON.stringify(sample, null, 1));
 }
 
 main().catch((e) => {
