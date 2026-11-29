@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Empty Legs Texas Austin, Dallas, Houston | Vauclair Aviation</title>
+<title>Last-Minute Private Jets Texas · Austin, Dallas, Houston | Vauclair Aviation</title>
+<meta name="description" content="Last-minute private jet flights (empty legs) from and to Austin, Dallas and Houston over the next 14 days. Whole aircraft, updated every morning.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700&family=Inter:wght@400;500;600&display=swap">
 <style>
 :root{--navy:#12324D;--navy-2:#1A4468;--sky:#3A9AD9;--sky-deep:#2479B5;--sky-light:#7CC0EA;--sky-pale:#E6F3FC;--mist:#F4F9FD;--line:#D6E9F7;--ink:#1D3447;--muted:#5B7184;--white:#fff}
@@ -67,6 +68,10 @@ header{position:sticky;top:0;z-index:15;background:var(--navy);border-bottom:1px
 .facts{display:flex;gap:16px;font-size:.85rem;color:var(--muted);border-top:1px solid var(--line);padding-top:12px}
 .facts b{color:var(--ink);font-weight:600}
 .card .btn{width:100%;text-align:center;margin-top:auto}
+.price{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.price b{font-family:Montserrat;font-size:1.35rem;color:var(--navy)}
+.price small{font-size:.8rem;color:var(--muted)}
+.price.ask b{font-size:1.05rem}
 .empty{display:none;text-align:center;padding:50px;color:var(--muted)}
 .group{margin:56px 0;background:var(--navy);color:#fff;border-radius:16px;padding:40px;display:grid;grid-template-columns:1.2fr 1fr;gap:30px;align-items:center}
 .group h2{font-size:1.9rem}
@@ -101,7 +106,7 @@ footer{background:var(--navy);color:#aeb9c4;font-size:.8rem;padding:30px 0;line-
     <a href="https://vauclair-aviation.com/#services">Services</a>
     <a href="https://vauclair-aviation.com/#how">How it works</a>
     <a href="https://vauclair-aviation.com/#why">Why us</a>
-    <a href="https://emptylegs.vauclair-aviation.com/" class="here">Empty legs</a>
+    <a href="https://emptylegs.vauclair-aviation.com/" class="here">Last Minute</a>
     <a href="https://vauclair-aviation.com/#faq">FAQ</a>
     <a href="https://vauclair-aviation.com/#quote" class="btn">Request a quote</a>
   </nav>
@@ -109,9 +114,9 @@ footer{background:var(--navy);color:#aeb9c4;font-size:.8rem;padding:30px 0;line-
 </div></header>
 
 <section class="hero"><div class="wrap">
-  <div class="eyebrow">Empty legs · Texas</div>
-  <h1>Empty legs across Texas Austin, Dallas and Houston</h1>
-  <p>When an aircraft repositions empty, the whole jet is available for a fraction of the usual charter price. New flights every day</p>
+  <div class="eyebrow">Last Minute · Next 14 days</div>
+  <h1>Last-minute private jets from Austin, Dallas and Houston</h1>
+  <p>When a jet flies empty to its next mission, the whole aircraft is available for a fraction of the usual charter price. In the industry, these are called empty legs. New flights every morning</p>
   <div class="stats">
     <div class="stat"><b id="sTotal">0</b><span>flights available</span></div>
     <div class="stat"><b id="sFrom">0</b><span id="lFrom">departing Austin</span></div>
@@ -144,26 +149,26 @@ footer{background:var(--navy);color:#aeb9c4;font-size:.8rem;padding:30px 0;line-
 
   <div class="meta-row"><span id="count"></span><span class="updated" id="upd">Updated today</span></div>
   <div class="grid" id="grid"></div>
-  <div class="empty" id="empty">No flights match these filters today. Tell us your trip and we will find an aircraft</div>
+  <div class="empty" id="empty">No flights match these filters in the next 14 days. Tell us your trip and we will find an aircraft</div>
 
   <div class="group">
     <div>
       <div class="eyebrow">Travelling as a group</div>
       <h2 style="margin-top:10px">One aircraft, your whole group on board</h2>
     </div>
-    <p>An empty leg is booked for the entire aircraft. With 6 to 9 colleagues, friends or family, private flying often costs little more per person than a first class ticket, without the airport lines</p>
+    <p>A last-minute flight is booked for the entire aircraft. With 6 to 9 colleagues, friends or family, private flying often costs little more per person than a first class ticket, without the airport lines</p>
   </div>
 
   <div class="how">
     <div><b>01</b><h3>Pick a flight</h3><p>Choose a flight that fits your plans. Dates and times are set by the aircraft's next mission.</p></div>
-    <div><b>02</b><h3>Request it</h3><p>Send your details. We confirm availability and the price with the operator, usually within the hour.</p></div>
+    <div><b>02</b><h3>Request it</h3><p>Send your details. We confirm availability and the final price with the operator, usually within the hour.</p></div>
     <div><b>03</b><h3>Fly</h3><p>Arrive 20 minutes before departure at the private terminal. We handle the rest.</p></div>
   </div>
 </main>
 
 <footer><div class="wrap">
   <span class="fr">🇫🇷 Nous parlons français</span><br>
-  Empty leg flights are subject to change or cancellation by the operator and are confirmed only after booking. Vauclair Aviation acts as an air charter broker and agent for its clients. It does not own or operate aircraft. All flights are operated by FAA Part 135 certified air carriers that hold full operational control.<br>
+  Last-minute flights (empty legs) are subject to change or cancellation by the operator and are confirmed only after booking. Prices shown are estimates for the entire aircraft and are confirmed by the operator before booking. Vauclair Aviation acts as an air charter broker and agent for its clients. It does not own or operate aircraft. All flights are operated by FAA Part 135 certified air carriers that hold full operational control.<br>
   © 2026 Vauclair Aviation · Austin, Texas · flights@vauclair-aviation.com
 </div></footer>
 
@@ -191,6 +196,8 @@ let FLIGHTS=[];
 const JET='<svg viewBox="0 0 300 90" fill="none"><path d="M10 52 C40 46 120 40 200 38 L262 36 C280 36 294 42 294 48 C294 54 282 58 262 58 L120 60 C80 60 40 58 10 56 Z" fill="#fff"/><path d="M150 46 L120 12 L138 12 L190 44 Z" fill="#E6F3FC"/><path d="M150 56 L118 86 L136 86 L188 58 Z" fill="#D6E9F7"/><path d="M14 52 L4 26 L18 26 L44 48 Z" fill="#E6F3FC"/><rect x="60" y="44" width="10" height="5" rx="2" fill="#7CC0EA"/><rect x="76" y="43" width="10" height="5" rx="2" fill="#7CC0EA"/><rect x="92" y="42" width="10" height="5" rx="2" fill="#7CC0EA"/><rect x="108" y="42" width="10" height="5" rx="2" fill="#7CC0EA"/><rect x="124" y="41" width="10" height="5" rx="2" fill="#7CC0EA"/><path d="M262 40 C272 40 282 43 286 46 L264 46 Z" fill="#12324D"/></svg>';
 let dir="all",cat="all",city="Austin";
 const TX=["Austin","Dallas","Houston","Fort Worth"];
+const money=n=>"$"+Math.round(n).toLocaleString("en-US");
+const priceHtml=f=>f.price?`<div class="price"><span><small>From </small><b>${money(f.price)}</b></span><small>for the whole jet</small></div>`:`<div class="price ask"><b>Price on request</b></div>`;
 const fmt=d=>new Date(d+"T12:00:00").toLocaleDateString("en-US",{weekday:"short",month:"short",day:"numeric"});
 function render(){
   const list=FLIGHTS.filter(f=>inCity(f)&&(dir==="all"||dirOf(f)===dir)&&(cat==="all"||f.cat===cat)).sort((a,b)=>a.date.localeCompare(b.date));
@@ -200,6 +207,7 @@ function render(){
      <div class="body">
        <div class="route"><div class="city"><b>${f.from[0]}</b><span>${f.from[1]}</span></div><div class="arrow">→</div><div class="city to"><b>${f.to[0]}</b><span>${f.to[1]}</span></div></div>
        <div class="facts"><span><b>${fmt(f.date)}</b></span><span>Up to <b>${f.seats}</b> passengers</span></div>
+       ${priceHtml(f)}
        <button class="btn" data-i="${FLIGHTS.indexOf(f)}">Request this flight</button>
      </div>
    </article>`).join("");
@@ -227,7 +235,7 @@ document.querySelectorAll(".chip").forEach(b=>b.onclick=()=>{document.querySelec
 const modal=document.getElementById("modal");
 document.getElementById("grid").addEventListener("click",e=>{
   const b=e.target.closest("[data-i]");if(!b)return;const f=FLIGHTS[b.dataset.i];CUR=f;
-  document.getElementById("sum").innerHTML=`<b>${f.from[0]} → ${f.to[0]}</b><br>${fmt(f.date)} · ${f.model} · up to ${f.seats} passengers`;
+  document.getElementById("sum").innerHTML=`<b>${f.from[0]} → ${f.to[0]}</b><br>${fmt(f.date)} · ${f.model} · up to ${f.seats} passengers${f.price?`<br>From ${money(f.price)} for the whole jet`:""}`;
   document.getElementById("pax").innerHTML=Array.from({length:f.seats},(_,k)=>`<option>${k+1}</option>`).join("");
   document.getElementById("formWrap").style.display="block";document.getElementById("ok").style.display="none";
   modal.classList.add("open");
@@ -239,8 +247,8 @@ document.getElementById("form").onsubmit=async e=>{
   e.preventDefault();const form=e.target,btn=document.getElementById("sendBtn"),err=document.getElementById("formErr");
   err.style.display="none";btn.disabled=true;btn.textContent="Sending...";
   const data=Object.fromEntries(new FormData(form));
-  if(CUR){data.flight=`${CUR.from[0]} (${CUR.from[1]}) → ${CUR.to[0]} (${CUR.to[1]})`;data.flight_date=CUR.date;data.aircraft=CUR.model;data.max_seats=CUR.seats;}
-  data.source="Empty legs page";data._subject=`Empty leg request: ${data.flight||""} ${data.flight_date||""}`.trim();
+  if(CUR){data.flight=`${CUR.from[0]} (${CUR.from[1]}) → ${CUR.to[0]} (${CUR.to[1]})`;data.flight_date=CUR.date;data.aircraft=CUR.model;data.max_seats=CUR.seats;data.price_shown=CUR.price?money(CUR.price):"on request";}
+  data.source="Last Minute page";data._subject=`Last-minute request: ${data.flight||""} ${data.flight_date||""}`.trim();
   try{
     const r=await fetch(FORMSPREE_URL,{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify(data)});
     if(!r.ok)throw new Error(r.status);
@@ -252,8 +260,9 @@ const CAT={"Turboprop":["Pilatus","King Air","PC-12"],"Heavy jet":["Challenger 6
 function catOf(m){for(const[c,list]of Object.entries(CAT))if(list.some(k=>m.includes(k)))return c;return "Light jet"}
 async function load(){
   try{const r=await fetch("flights.json?ts="+Date.now());const j=await r.json();
-    const today=new Date().toISOString().slice(0,10);
-    FLIGHTS=j.flights.filter(f=>f.date>=today).map(f=>({...f,cat:f.cat||catOf(f.model)}));
+    const today=new Date().toLocaleDateString("en-CA",{timeZone:"America/Chicago"});
+    const limit=new Date(Date.parse(today+"T12:00:00Z")+14*864e5).toISOString().slice(0,10);
+    FLIGHTS=j.flights.filter(f=>f.date>=today&&f.date<=limit).map(f=>({...f,cat:f.cat||catOf(f.model)}));
     const d=new Date(j.updated+"T12:00:00");const isToday=j.updated===today;
     document.getElementById("upd").textContent=isToday?"Updated today":"Updated "+d.toLocaleDateString("en-US",{month:"short",day:"numeric"});
   }catch(e){FLIGHTS=[]}

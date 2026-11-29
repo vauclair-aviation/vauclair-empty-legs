@@ -15,14 +15,8 @@ function isoDate(d) {
   return m ? `${m[3]}-${String(MONTHS[m[1]]).padStart(2, "0")}-${m[2].padStart(2, "0")}` : null;
 }
 
-// Price shown by JetBay for the whole aircraft, in USD. Field name checked on the first run (sample.json).
-const PRICE_KEYS = ["price", "minPrice", "salePrice", "showPrice", "totalPrice", "priceUsd", "usdPrice", "amount"];
-function priceOf(x) {
-  const num = (v) => { const n = Number(String(v ?? "").replace(/[^0-9.]/g, "")); return n > 0 ? n : null; };
-  for (const k of PRICE_KEYS) if (num(x[k])) return num(x[k]);
-  for (const [k, v] of Object.entries(x)) if (/price/i.test(k) && num(v)) return num(v);
-  return null;
-}
+// Price shown by JetBay for the whole aircraft, in USD (usdPrice). Null when JetBay shows no price.
+const priceOf = (x) => (Number(x.usdPrice) > 0 ? Number(x.usdPrice) : null);
 
 async function page(n) {
   const u = new URL(API);
@@ -52,10 +46,8 @@ async function main() {
   const limit = new Date(Date.parse(today + "T12:00:00Z") + DAYS_AHEAD * 864e5).toISOString().slice(0, 10);
   const seen = new Set();
   const flights = [];
-  const sample = [];
   for (const x of rows) {
     if (!CITIES.has(x.depCityName) && !CITIES.has(x.arrCityName)) continue;
-    if (sample.length < 3) sample.push(x);
     const f = {
       from: [x.depCityName, x.depIcao],
       to: [x.arrCityName, x.arrIcao],
@@ -76,7 +68,6 @@ async function main() {
   if (flights.length < 5) throw new Error("Too few flights found, keeping the previous file");
   console.log(`with price=${flights.filter((f) => f.price).length}`);
   writeFileSync("flights.json", JSON.stringify({ updated: today, source: "jetbay", flights }));
-  writeFileSync("sample.json", JSON.stringify(sample, null, 1));
 }
 
 main().catch((e) => {

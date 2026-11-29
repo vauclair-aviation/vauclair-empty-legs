@@ -1,5 +1,5 @@
-# Vauclair Aviation - Empty legs Texas
+# Vauclair Aviation - Last Minute flights Texas
 
 Page: https://emptylegs.vauclair-aviation.com
 
-flights.json is refreshed every morning by .github/workflows/update.yml (scripts/fetch.mjs).
+flights.json (next 14 days, with JetBay prices) is refreshed every morning by .github/workflows/update.yml (scripts/fetch.mjs).
