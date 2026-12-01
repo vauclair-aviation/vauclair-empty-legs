@@ -18,6 +18,20 @@ function isoDate(d) {
 // Price shown by JetBay for the whole aircraft, in USD (usdPrice). Null when JetBay shows no price.
 const priceOf = (x) => (Number(x.usdPrice) > 0 ? Number(x.usdPrice) : null);
 
+// Vauclair pricing policy (Dec 2026)
+// target  = JetBay price / 0.80          (20% margin on the selling price)
+// floor   = max(JetBay / 0.90, JetBay + 300)  (never below 10% margin and $300)
+// if a competitor (SkyAccess) shows the same flight: min(target, competitor - 100), never below floor
+// rounded down to $50 (floor rounded up to $50)
+const MARGIN = 0.8, FLOOR_RATE = 0.9, FLOOR_MIN = 300, UNDERCUT = 100, STEP = 50;
+export function sellPrice(cost, competitor = null) {
+  if (!cost) return null;
+  const floor = Math.ceil(Math.max(cost / FLOOR_RATE, cost + FLOOR_MIN) / STEP) * STEP;
+  let p = cost / MARGIN;
+  if (competitor > 0) p = Math.min(p, competitor - UNDERCUT);
+  return Math.max(Math.floor(p / STEP) * STEP, floor);
+}
+
 async function page(n) {
   const u = new URL(API);
   u.searchParams.set("areaId", NORTH_AMERICA);
@@ -55,7 +69,7 @@ async function main() {
       model: x.aircraftModel,
       seats: Number(x.seats) || null,
       img: x.aircraftImg || null,
-      price: priceOf(x),
+      price: sellPrice(priceOf(x)),
     };
     if (!f.date || f.date < today || f.date > limit) continue;
     const key = [f.from[1], f.to[1], f.date, f.model].join("|");
@@ -70,7 +84,7 @@ async function main() {
   writeFileSync("flights.json", JSON.stringify({ updated: today, source: "jetbay", flights }));
 }
 
-main().catch((e) => {
+if (process.argv[1]?.endsWith("fetch.mjs")) main().catch((e) => {
   console.error(e.message);
   try { readFileSync("flights.json"); console.error("Previous flights.json kept."); } catch {}
   process.exit(1);
