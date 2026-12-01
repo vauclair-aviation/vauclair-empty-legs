@@ -196,7 +196,7 @@ let FLIGHTS=[];
 const JET='<svg viewBox="0 0 300 90" fill="none"><path d="M10 52 C40 46 120 40 200 38 L262 36 C280 36 294 42 294 48 C294 54 282 58 262 58 L120 60 C80 60 40 58 10 56 Z" fill="#fff"/><path d="M150 46 L120 12 L138 12 L190 44 Z" fill="#E6F3FC"/><path d="M150 56 L118 86 L136 86 L188 58 Z" fill="#D6E9F7"/><path d="M14 52 L4 26 L18 26 L44 48 Z" fill="#E6F3FC"/><rect x="60" y="44" width="10" height="5" rx="2" fill="#7CC0EA"/><rect x="76" y="43" width="10" height="5" rx="2" fill="#7CC0EA"/><rect x="92" y="42" width="10" height="5" rx="2" fill="#7CC0EA"/><rect x="108" y="42" width="10" height="5" rx="2" fill="#7CC0EA"/><rect x="124" y="41" width="10" height="5" rx="2" fill="#7CC0EA"/><path d="M262 40 C272 40 282 43 286 46 L264 46 Z" fill="#12324D"/></svg>';
 let dir="all",cat="all",city="Austin";
 const TX=["Austin","Dallas","Houston","Fort Worth"];
-const money=n=>"$"+Math.round(n).toLocaleString("en-US");
+const money=n=>"$"+Math.round(n).toLocaleString("en-US")+" USD";
 const priceHtml=f=>f.price?`<div class="price"><span><small>From </small><b>${money(f.price)}</b></span><small>for the whole jet</small></div>`:`<div class="price ask"><b>Price on request</b></div>`;
 const fmt=d=>new Date(d+"T12:00:00").toLocaleDateString("en-US",{weekday:"short",month:"short",day:"numeric"});
 function render(){
