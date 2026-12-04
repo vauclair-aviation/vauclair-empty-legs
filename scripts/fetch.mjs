@@ -32,16 +32,23 @@ export function sellPrice(cost, competitor = null) {
   return Math.max(Math.floor(p / STEP) * STEP, floor);
 }
 
-async function page(n) {
+// JetBay now rejects an empty orderByMode (Dec 2026): leave it out, and if JetBay asks for it, send 0
+let orderByMode = null;
+async function page(n, retried = false) {
   const u = new URL(API);
   u.searchParams.set("areaId", NORTH_AMERICA);
   u.searchParams.set("current", String(n));
   u.searchParams.set("pageSize", "100");
   u.searchParams.set("currencyType", "USD");
-  for (const k of ["depCity", "arrCity", "depAirport", "arrAirport", "orderByMode"]) u.searchParams.set(k, "");
+  for (const k of ["depCity", "arrCity", "depAirport", "arrAirport"]) u.searchParams.set(k, "");
+  if (orderByMode !== null) u.searchParams.set("orderByMode", orderByMode);
   const r = await fetch(u, { headers: { LANG: "global", Accept: "application/json", "User-Agent": "Mozilla/5.0 (VauclairAviation daily update)" } });
   if (!r.ok) throw new Error(`HTTP ${r.status} on page ${n}`);
   const j = await r.json();
+  if (!retried && j?.data?.orderByMode && orderByMode === null) {
+    orderByMode = "0";
+    return page(n, true);
+  }
   const L = j?.data?.emptyLegList;
   if (!L || !Array.isArray(L.data)) throw new Error(`Unexpected response on page ${n}: ${JSON.stringify(j).slice(0, 200)}`);
   return L;
