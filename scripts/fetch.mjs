@@ -1,11 +1,14 @@
-// Fetches empty legs touching Austin, Dallas or Houston and writes flights.json
+// Fetches empty legs worldwide (every JetBay region) and writes flights.json
 // Runs every morning from GitHub Actions. Keeps the previous file if anything fails.
 import { readFileSync, writeFileSync } from "node:fs";
 
 const API = "https://web.jet-bay.com/jetbay-web/emptyLeg/queryPage";
-const CITIES = new Set(["Austin", "Dallas", "Houston", "Fort Worth"]);
-const NORTH_AMERICA = "1";
-const MAX_PAGES = 250;
+// JetBay region id -> Vauclair region key (shown as filters on the Last Minute page)
+const AREAS = [
+  ["1", "na"], ["2", "ca"], ["3", "sa"], ["4", "eu"], ["11", "eu"], ["5", "me"],
+  ["7", "as"], ["9", "as"], ["10", "as"], ["8", "as"], ["6", "af"], ["12", "oc"],
+];
+const MAX_PAGES = 60; // per region, 100 flights per page
 const DAYS_AHEAD = 14;
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const MONTHS = { Jan: 1, Feb: 2, Mar: 3, Apr: 4, May: 5, Jun: 6, Jul: 7, Aug: 8, Sep: 9, Oct: 10, Nov: 11, Dec: 12 };
@@ -34,9 +37,9 @@ export function sellPrice(cost, competitor = null) {
 
 // JetBay now rejects an empty orderByMode (Dec 2026): leave it out, and if JetBay asks for it, send 0
 let orderByMode = null;
-async function page(n, retried = false) {
+async function page(area, n, retried = false) {
   const u = new URL(API);
-  u.searchParams.set("areaId", NORTH_AMERICA);
+  u.searchParams.set("areaId", area);
   u.searchParams.set("current", String(n));
   u.searchParams.set("pageSize", "100");
   u.searchParams.set("currencyType", "USD");
@@ -47,7 +50,7 @@ async function page(n, retried = false) {
   const j = await r.json();
   if (!retried && j?.data?.orderByMode && orderByMode === null) {
     orderByMode = "0";
-    return page(n, true);
+    return page(area, n, true);
   }
   const L = j?.data?.emptyLegList;
   if (!L || !Array.isArray(L.data)) throw new Error(`Unexpected response on page ${n}: ${JSON.stringify(j).slice(0, 200)}`);
@@ -55,23 +58,28 @@ async function page(n, retried = false) {
 }
 
 async function main() {
-  const first = await page(1);
-  const pages = Math.min(first.pages || 1, MAX_PAGES);
-  console.log(`total=${first.total} pages=${first.pages} pageSize=${first.pageSize}`);
-  let rows = first.data;
-  for (let n = 2; n <= pages; n++) {
+  let rows = [];
+  for (const [area, region] of AREAS) {
+    const first = await page(area, 1);
+    const pages = Math.min(first.pages || 1, MAX_PAGES);
+    console.log(`area=${area} total=${first.total} pages=${first.pages}`);
+    let part = first.data;
+    for (let n = 2; n <= pages; n++) {
+      await sleep(400);
+      part = part.concat((await page(area, n)).data);
+    }
+    rows = rows.concat(part.map((x) => ({ ...x, region })));
     await sleep(400);
-    rows = rows.concat((await page(n)).data);
   }
   const today = new Date().toLocaleDateString("en-CA", { timeZone: "America/Chicago" });
   const limit = new Date(Date.parse(today + "T12:00:00Z") + DAYS_AHEAD * 864e5).toISOString().slice(0, 10);
   const seen = new Set();
   const flights = [];
   for (const x of rows) {
-    if (!CITIES.has(x.depCityName) && !CITIES.has(x.arrCityName)) continue;
     const f = {
-      from: [x.depCityName, x.depIcao],
-      to: [x.arrCityName, x.arrIcao],
+      from: [x.depCityName, x.depIcao, x.depCountryName || ""],
+      to: [x.arrCityName, x.arrIcao, x.arrCountryName || ""],
+      region: x.region,
       date: isoDate(x.depTime),
       model: x.aircraftModel,
       seats: Number(x.seats) || null,
@@ -86,7 +94,7 @@ async function main() {
   }
   flights.sort((a, b) => a.date.localeCompare(b.date));
   console.log(`scanned=${rows.length} kept=${flights.length}`);
-  if (flights.length < 5) throw new Error("Too few flights found, keeping the previous file");
+  if (flights.length < 50) throw new Error("Too few flights found, keeping the previous file");
   console.log(`with price=${flights.filter((f) => f.price).length}`);
   writeFileSync("flights.json", JSON.stringify({ updated: today, source: "jetbay", flights }));
 }

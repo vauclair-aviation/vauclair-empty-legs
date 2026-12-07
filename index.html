@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Last-Minute Private Jets Texas · Austin, Dallas, Houston | Vauclair Aviation</title>
-<meta name="description" content="Last-minute private jet flights (empty legs) from and to Austin, Dallas and Houston over the next 14 days. Whole aircraft, updated every morning.">
+<title>Last-Minute Private Jets Worldwide · Empty Legs | Vauclair Aviation</title>
+<meta name="description" content="Last-minute private jet flights (empty legs) worldwide over the next 14 days: USA, Caribbean, Europe, Middle East and more. Whole aircraft, updated every morning.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700&family=Inter:wght@400;500;600&display=swap">
 <style>
 :root{--navy:#12324D;--navy-2:#1A4468;--sky:#3A9AD9;--sky-deep:#2479B5;--sky-light:#7CC0EA;--sky-pale:#E6F3FC;--mist:#F4F9FD;--line:#D6E9F7;--ink:#1D3447;--muted:#5B7184;--white:#fff}
@@ -97,6 +97,13 @@ footer{background:var(--navy);color:#aeb9c4;font-size:.8rem;padding:30px 0;line-
 .ok b{font-size:2.4rem;color:var(--sky)}
 @media(max-width:900px){.grid,.how{grid-template-columns:1fr 1fr}.group{grid-template-columns:1fr}}
 @media(max-width:620px){.grid,.how{grid-template-columns:1fr}.panel{flex-direction:column;align-items:stretch}.tabs{justify-content:space-between}.group{padding:28px}}
+.search{margin-top:12px}
+.search input{width:100%;padding:12px 16px;border:1px solid var(--line);border-radius:999px;font:400 .95rem Inter;background:#fff;color:var(--ink)}
+.search input:focus{outline:2px solid var(--sky-pale);border-color:var(--sky)}
+.cities{flex-wrap:wrap}
+.tabs[hidden],.btn[hidden]{display:none}
+.more{text-align:center;margin:24px 0 8px}
+.btn.ghost{background:#fff;color:var(--sky-deep);border:1px solid var(--sky)}
 </style>
 </head>
 <body>
@@ -107,6 +114,7 @@ footer{background:var(--navy);color:#aeb9c4;font-size:.8rem;padding:30px 0;line-
     <a href="https://vauclair-aviation.com/#how">How it works</a>
     <a href="https://vauclair-aviation.com/#why">Why us</a>
     <a href="https://emptylegs.vauclair-aviation.com/" class="here">Last Minute</a>
+    <a href="https://vauclair-aviation.com/events/">Events</a>
     <a href="https://vauclair-aviation.com/#faq">FAQ</a>
     <a href="https://vauclair-aviation.com/#quote" class="btn">Request a quote</a>
   </nav>
@@ -115,27 +123,33 @@ footer{background:var(--navy);color:#aeb9c4;font-size:.8rem;padding:30px 0;line-
 
 <section class="hero"><div class="wrap">
   <div class="eyebrow">Last Minute · Next 14 days</div>
-  <h1>Last-minute private jets from Austin, Dallas and Houston</h1>
+  <h1>Last-minute private jets, worldwide</h1>
   <p>When a jet flies empty to its next mission, the whole aircraft is available for a fraction of the usual charter price. In the industry, these are called empty legs. New flights every morning</p>
   <div class="stats">
     <div class="stat"><b id="sTotal">0</b><span>flights available</span></div>
-    <div class="stat"><b id="sFrom">0</b><span id="lFrom">departing Austin</span></div>
-    <div class="stat"><b id="sTo">0</b><span id="lTo">arriving in Austin</span></div>
+    <div class="stat"><b id="sCities">0</b><span>cities</span></div>
+    <div class="stat"><b id="sCountries">0</b><span>countries</span></div>
   </div>
 </div></section>
 
 <main class="wrap">
   <div class="panel">
     <div class="cities">
-      <button class="city-btn on" data-city="Austin">Austin</button>
-      <button class="city-btn" data-city="Dallas">Dallas</button>
-      <button class="city-btn" data-city="Houston">Houston</button>
-      <button class="city-btn" data-city="all">All Texas</button>
+      <button class="city-btn on" data-region="all">Worldwide</button>
+      <button class="city-btn" data-region="na">North America</button>
+      <button class="city-btn" data-region="ca">Caribbean & Central America</button>
+      <button class="city-btn" data-region="eu">Europe</button>
+      <button class="city-btn" data-region="me">Middle East</button>
+      <button class="city-btn" data-region="as">Asia</button>
+      <button class="city-btn" data-region="af">Africa</button>
+      <button class="city-btn" data-region="sa">South America</button>
+      <button class="city-btn" data-region="oc">Oceania</button>
     </div>
-    <div class="tabs">
+    <div class="search"><input id="q" type="search" placeholder="Search a city, country or airport code (Miami, France, KTEB...)" autocomplete="off"></div>
+    <div class="tabs" id="dirTabs" hidden>
       <button class="tab on" data-dir="all">All flights</button>
-      <button class="tab" data-dir="from" id="tFrom">From Austin</button>
-      <button class="tab" data-dir="to" id="tTo">To Austin</button>
+      <button class="tab" data-dir="from" id="tFrom">From</button>
+      <button class="tab" data-dir="to" id="tTo">To</button>
     </div>
     <div class="chips">
       <button class="chip on" data-cat="all">All jets</button>
@@ -149,6 +163,7 @@ footer{background:var(--navy);color:#aeb9c4;font-size:.8rem;padding:30px 0;line-
 
   <div class="meta-row"><span id="count"></span><span class="updated" id="upd">Updated today</span></div>
   <div class="grid" id="grid"></div>
+  <div class="more"><button class="btn ghost" id="moreBtn" hidden>Show more flights</button></div>
   <div class="empty" id="empty">No flights match these filters in the next 14 days. Tell us your trip and we will find an aircraft</div>
 
   <div class="group">
@@ -168,8 +183,8 @@ footer{background:var(--navy);color:#aeb9c4;font-size:.8rem;padding:30px 0;line-
 
 <footer><div class="wrap">
   <span class="fr">🇫🇷 Nous parlons français</span><br>
-  Last-minute flights (empty legs) are subject to change or cancellation by the operator and are confirmed only after booking. Prices shown are estimates for the entire aircraft and are confirmed by the operator before booking. Vauclair Aviation acts as an air charter broker and agent for its clients. It does not own or operate aircraft. All flights are operated by FAA Part 135 certified air carriers that hold full operational control.<br>
-  © 2026 Vauclair Aviation · Austin, Texas · flights@vauclair-aviation.com
+  Last-minute flights (empty legs) are subject to change or cancellation by the operator and are confirmed only after booking. Prices shown are estimates for the entire aircraft and are confirmed by the operator before booking. Vauclair Aviation acts as an air charter broker and agent for its clients. It does not own or operate aircraft. All flights are operated by certified air carriers (FAA Part 135 in the United States, or the equivalent authority abroad) that hold full operational control.<br>
+  © 2026 Vauclair Aviation · Private jet charter worldwide, based in Austin, Texas · flights@vauclair-aviation.com
 </div></footer>
 
 <div class="modal" id="modal"><div class="sheet">
@@ -194,44 +209,51 @@ footer{background:var(--navy);color:#aeb9c4;font-size:.8rem;padding:30px 0;line-
 <script>
 let FLIGHTS=[];
 const JET='<svg viewBox="0 0 300 90" fill="none"><path d="M10 52 C40 46 120 40 200 38 L262 36 C280 36 294 42 294 48 C294 54 282 58 262 58 L120 60 C80 60 40 58 10 56 Z" fill="#fff"/><path d="M150 46 L120 12 L138 12 L190 44 Z" fill="#E6F3FC"/><path d="M150 56 L118 86 L136 86 L188 58 Z" fill="#D6E9F7"/><path d="M14 52 L4 26 L18 26 L44 48 Z" fill="#E6F3FC"/><rect x="60" y="44" width="10" height="5" rx="2" fill="#7CC0EA"/><rect x="76" y="43" width="10" height="5" rx="2" fill="#7CC0EA"/><rect x="92" y="42" width="10" height="5" rx="2" fill="#7CC0EA"/><rect x="108" y="42" width="10" height="5" rx="2" fill="#7CC0EA"/><rect x="124" y="41" width="10" height="5" rx="2" fill="#7CC0EA"/><path d="M262 40 C272 40 282 43 286 46 L264 46 Z" fill="#12324D"/></svg>';
-let dir="all",cat="all",city="Austin";
-const TX=["Austin","Dallas","Houston","Fort Worth"];
+let dir="all",cat="all",region="all",q="",shown=48;
+const PAGE=48;
+const norm=t=>(t||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
+const REGION_NAMES={all:"worldwide",na:"North America",ca:"the Caribbean & Central America",eu:"Europe",me:"the Middle East",as:"Asia",af:"Africa",sa:"South America",oc:"Oceania"};
 const money=n=>"$"+Math.round(n).toLocaleString("en-US")+" USD";
 const priceHtml=f=>f.price?`<div class="price"><span><small>From </small><b>${money(f.price)}</b></span><small>for the whole jet</small></div>`:`<div class="price ask"><b>Price on request</b></div>`;
 const fmt=d=>new Date(d+"T12:00:00").toLocaleDateString("en-US",{weekday:"short",month:"short",day:"numeric"});
 function render(){
-  const list=FLIGHTS.filter(f=>inCity(f)&&(dir==="all"||dirOf(f)===dir)&&(cat==="all"||f.cat===cat)).sort((a,b)=>a.date.localeCompare(b.date));
+  const all=FLIGHTS.filter(f=>inRegion(f)&&inSearch(f)&&(dir==="all"||dirOf(f)===dir)&&(cat==="all"||f.cat===cat)).sort((a,b)=>a.date.localeCompare(b.date)||(a.price||9e9)-(b.price||9e9));
+  const list=all.slice(0,shown);
+  const more=document.getElementById("moreBtn");more.hidden=all.length<=shown;more.textContent="Show more flights ("+(all.length-shown)+" more)";
   document.getElementById("grid").innerHTML=list.map((f,i)=>`
    <article class="card">
      <div class="photo"><span class="tag">${f.cat}</span><span class="dir">${label(f)}</span>${JET}${f.img?`<img class="pic" src="${f.img}" alt="${f.model}" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"><div class="shade"></div>`:""}<h3>${f.model}</h3></div>
      <div class="body">
-       <div class="route"><div class="city"><b>${f.from[0]}</b><span>${f.from[1]}</span></div><div class="arrow">→</div><div class="city to"><b>${f.to[0]}</b><span>${f.to[1]}</span></div></div>
+       <div class="route"><div class="city"><b>${f.from[0]}</b><span>${f.from[2]?f.from[2]+" · ":""}${f.from[1]}</span></div><div class="arrow">→</div><div class="city to"><b>${f.to[0]}</b><span>${f.to[2]?f.to[2]+" · ":""}${f.to[1]}</span></div></div>
        <div class="facts"><span><b>${fmt(f.date)}</b></span><span>Up to <b>${f.seats}</b> passengers</span></div>
        ${priceHtml(f)}
        <button class="btn" data-i="${FLIGHTS.indexOf(f)}">Request this flight</button>
      </div>
    </article>`).join("");
-  document.getElementById("empty").style.display=list.length?"none":"block";
-  document.getElementById("count").textContent=list.length+" flight"+(list.length>1?"s":"")+" · entire aircraft";
+  document.getElementById("empty").style.display=all.length?"none":"block";
+  document.getElementById("count").textContent=all.length+" flight"+(all.length>1?"s":"")+" · entire aircraft";
 }
-const cityMatch=c=>city==="all"?TX.includes(c):(city==="Dallas"?(c==="Dallas"||c==="Fort Worth"):c===city);
-function inCity(f){return cityMatch(f.from[0])||cityMatch(f.to[0])}
-function dirOf(f){return cityMatch(f.from[0])?"from":"to"}
-function label(f){return cityMatch(f.from[0])?"From "+f.from[0]:"To "+f.to[0]}
+const inRegion=f=>region==="all"||f.region===region;
+const endMatch=e=>{if(!q)return true;const t=norm(q);return [e[0],e[1],e[2]].some(v=>norm(v).includes(t))};
+function inSearch(f){return endMatch(f.from)||endMatch(f.to)}
+function dirOf(f){return q&&endMatch(f.from)?"from":"to"}
+function label(f){if(q)return endMatch(f.from)?"From "+f.from[0]:"To "+f.to[0];return f.from[2]&&f.from[2]===f.to[2]?f.from[2]:(f.from[2]||f.from[0])+" → "+(f.to[2]||f.to[0])}
 function stats(){
-  const all=FLIGHTS.filter(inCity),name=city==="all"?"Texas":city;
+  const all=FLIGHTS.filter(f=>inRegion(f)&&inSearch(f));
   document.getElementById("sTotal").textContent=all.length;
-  document.getElementById("sFrom").textContent=all.filter(f=>dirOf(f)==="from").length;
-  document.getElementById("sTo").textContent=all.filter(f=>dirOf(f)==="to").length;
-  document.getElementById("lFrom").textContent="departing "+name;
-  document.getElementById("lTo").textContent="arriving in "+name;
-  document.getElementById("tFrom").textContent="From "+name;
-  document.getElementById("tTo").textContent="To "+name;
+  document.getElementById("sCities").textContent=new Set(all.flatMap(f=>[f.from[0],f.to[0]])).size;
+  document.getElementById("sCountries").textContent=new Set(all.flatMap(f=>[f.from[2],f.to[2]]).filter(Boolean)).size;
+  document.getElementById("dirTabs").hidden=!q;
+  const Q=q.charAt(0).toUpperCase()+q.slice(1);
+  document.getElementById("tFrom").textContent="From "+Q;
+  document.getElementById("tTo").textContent="To "+Q;
 }
-document.querySelectorAll(".city-btn").forEach(b=>b.onclick=()=>{document.querySelectorAll(".city-btn").forEach(x=>x.classList.remove("on"));b.classList.add("on");city=b.dataset.city;stats();render()});
+document.querySelectorAll(".city-btn").forEach(b=>b.onclick=()=>{document.querySelectorAll(".city-btn").forEach(x=>x.classList.remove("on"));b.classList.add("on");region=b.dataset.region;shown=PAGE;stats();render()});
+let qt;document.getElementById("q").addEventListener("input",e=>{clearTimeout(qt);qt=setTimeout(()=>{q=e.target.value.trim();shown=PAGE;if(!q){dir="all";document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("on",x.dataset.dir==="all"))}stats();render()},200)});
+document.getElementById("moreBtn").onclick=()=>{shown+=PAGE;render()};
 stats();
-document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{document.querySelectorAll(".tab").forEach(x=>x.classList.remove("on"));b.classList.add("on");dir=b.dataset.dir;render()});
-document.querySelectorAll(".chip").forEach(b=>b.onclick=()=>{document.querySelectorAll(".chip").forEach(x=>x.classList.remove("on"));b.classList.add("on");cat=b.dataset.cat;render()});
+document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{document.querySelectorAll(".tab").forEach(x=>x.classList.remove("on"));b.classList.add("on");dir=b.dataset.dir;shown=PAGE;render()});
+document.querySelectorAll(".chip").forEach(b=>b.onclick=()=>{document.querySelectorAll(".chip").forEach(x=>x.classList.remove("on"));b.classList.add("on");cat=b.dataset.cat;shown=PAGE;render()});
 const modal=document.getElementById("modal");
 document.getElementById("grid").addEventListener("click",e=>{
   const b=e.target.closest("[data-i]");if(!b)return;const f=FLIGHTS[b.dataset.i];CUR=f;
@@ -247,7 +269,7 @@ document.getElementById("form").onsubmit=async e=>{
   e.preventDefault();const form=e.target,btn=document.getElementById("sendBtn"),err=document.getElementById("formErr");
   err.style.display="none";btn.disabled=true;btn.textContent="Sending...";
   const data=Object.fromEntries(new FormData(form));
-  if(CUR){data.flight=`${CUR.from[0]} (${CUR.from[1]}) → ${CUR.to[0]} (${CUR.to[1]})`;data.flight_date=CUR.date;data.aircraft=CUR.model;data.max_seats=CUR.seats;data.price_shown=CUR.price?money(CUR.price):"on request";}
+  if(CUR){data.flight=`${CUR.from[0]}, ${CUR.from[2]||""} (${CUR.from[1]}) → ${CUR.to[0]}, ${CUR.to[2]||""} (${CUR.to[1]})`;data.flight_date=CUR.date;data.aircraft=CUR.model;data.max_seats=CUR.seats;data.price_shown=CUR.price?money(CUR.price):"on request";}
   data.source="Last Minute page";data._subject=`Last-minute request: ${data.flight||""} ${data.flight_date||""}`.trim();
   try{
     const r=await fetch(FORMSPREE_URL,{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify(data)});
@@ -256,7 +278,7 @@ document.getElementById("form").onsubmit=async e=>{
   }catch(_){err.style.display="block";}
   finally{btn.disabled=false;btn.textContent="Send my request";}
 };
-const CAT={"Turboprop":["Pilatus","King Air","PC-12"],"Heavy jet":["Challenger 6","Challenger 8","Falcon 50","Falcon 900","Falcon 2000","Falcon 7","Falcon 8","Gulfstream G4","Gulfstream G5","Gulfstream G6","Gulfstream G7","Gulfstream GIV","Gulfstream GV","Global","Legacy","Lineage"],"Super midsize jet":["Challenger 3","Citation X","Longitude","Gulfstream G200","Gulfstream G280","Praetor 600","Legacy 450","Hawker 4000"],"Midsize jet":["Learjet 60","Citation VII","Citation VI","Citation III","Excel","XLS","Hawker 8","Hawker 9","Sovereign","Latitude","Praetor 500","Learjet 55"]};
+const CAT={"Turboprop":["Pilatus","King Air","PC-12"],"Heavy jet":["Challenger 6","Challenger 8","Falcon 50","Falcon 900","Falcon 2000","Falcon 7","Falcon 8","Gulfstream G4","Gulfstream G5","Gulfstream G6","Gulfstream G7","Gulfstream GIV","Gulfstream GV","Global","Legacy","Lineage"],"Midsize jet":["Learjet 60","Citation VII","Citation VI","Citation III","Excel","XLS","Hawker 8","Hawker 9","Sovereign","Latitude","Praetor 500","Learjet 55"],"Super midsize jet":["Challenger 3","Citation X","Longitude","Gulfstream G200","Gulfstream G280","Praetor 600","Legacy 450","Hawker 4000"]};
 function catOf(m){for(const[c,list]of Object.entries(CAT))if(list.some(k=>m.includes(k)))return c;return "Light jet"}
 async function load(){
   try{const r=await fetch("flights.json?ts="+Date.now());const j=await r.json();

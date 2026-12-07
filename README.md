@@ -1,4 +1,4 @@
-# Vauclair Aviation - Last Minute flights Texas
+# Vauclair Aviation - Last Minute flights worldwide
 
 Page: https://emptylegs.vauclair-aviation.com
 
