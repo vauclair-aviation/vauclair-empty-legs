@@ -8,7 +8,7 @@ const AREAS = [
   ["1", "na"], ["2", "ca"], ["3", "sa"], ["4", "eu"], ["11", "eu"], ["5", "me"],
   ["7", "as"], ["9", "as"], ["10", "as"], ["8", "as"], ["6", "af"], ["12", "oc"],
 ];
-const MAX_PAGES = 60; // per region, 100 flights per page
+const MAX_PAGES = 300; // per region (JetBay returns about 12 flights per page)
 const DAYS_AHEAD = 14;
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const MONTHS = { Jan: 1, Feb: 2, Mar: 3, Apr: 4, May: 5, Jun: 6, Jul: 7, Aug: 8, Sep: 9, Oct: 10, Nov: 11, Dec: 12 };
