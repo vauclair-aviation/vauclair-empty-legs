@@ -19,11 +19,12 @@ header{position:sticky;top:0;z-index:15;background:var(--navy);border-bottom:1px
 .logo img{height:46px;width:auto}
 .logo-text{font-family:Montserrat,sans-serif;font-size:1.12rem;font-weight:600;letter-spacing:.26em;color:#fff;line-height:1;display:flex;flex-direction:column}
 .logo-text small{font-size:.5rem;font-weight:500;letter-spacing:.4em;color:#CFE8F8;margin-top:6px}
-.nav-links{display:flex;gap:28px;align-items:center}
+.nav-links{display:flex;gap:20px;align-items:center}
 .nav-links a{color:#E6F3FC;text-decoration:none;font-size:.92rem;font-weight:500}
 .nav-links a:hover,.nav-links a.here{color:var(--sky-light)}
 .nav-links a.btn{color:#fff;font-size:.9rem}
 .menu-toggle{display:none;background:none;border:none;color:#fff;font-size:1.7rem;cursor:pointer}
+@media(min-width:901px) and (max-width:1100px){.nav-links{gap:14px}.nav-links a,.nav-links a.btn{font-size:.82rem}}
 @media(max-width:900px){.nav-links{display:none;position:absolute;top:72px;left:-22px;right:-22px;flex-direction:column;background:var(--navy);padding:24px;gap:18px;border-bottom:1px solid rgba(255,255,255,.08)}.nav-links.open{display:flex}.menu-toggle{display:block}}
 .btn{display:inline-block;background:var(--sky);color:#fff;padding:12px 24px;border-radius:999px;font-weight:600;text-decoration:none;border:0;cursor:pointer;font:600 .95rem Inter,sans-serif}
 .btn:hover{background:#2F86C2}
@@ -116,6 +117,7 @@ footer{background:var(--navy);color:#aeb9c4;font-size:.8rem;padding:30px 0;line-
     <a href="https://vauclair-aviation.com/#why">Why us</a>
     <a href="https://emptylegs.vauclair-aviation.com/" class="here">Last Minute</a>
     <a href="https://vauclair-aviation.com/events/">Events</a>
+    <a href="https://vauclair-aviation.com/our-partners/">Our Partners</a>
     <a href="https://vauclair-aviation.com/#faq">FAQ</a>
     <a href="https://vauclair-aviation.com/#quote" class="btn">Request a quote</a>
   </nav>
